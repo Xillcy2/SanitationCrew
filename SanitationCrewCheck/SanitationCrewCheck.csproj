@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline checks of Sanitation Crew against the real game DLLs: hooks (found, applied, removed), settings (the page builds), sim (Task 16).
+       Modern: dotnet run. Classic against a classic game: dotnet build -p:MeitouLayout=Classic -p:GameDir=<folder>, then run bin\classic\...\SanitationCrewCheck.exe.
+       The game folder it was built against is baked in (MeitouGameDir) for MeitouClient.dll's own dependencies; MEITOU_GAME_DIR overrides it. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <MeitouGamePrivate>true</MeitouGamePrivate>
+  </PropertyGroup>
+  <!-- The modern game's sub-namespaces of Meitou.Simulation (as the mod's src/Layout.cs). -->
+  <ItemGroup Condition="'$(MeitouLayout)' != 'Classic'">
+    <Using Include="Meitou.Simulation.Population" />
+    <Using Include="Meitou.Simulation.Factions" />
+    <Using Include="Meitou.Simulation.Bodies" />
+    <Using Include="Meitou.Simulation.Ai" />
+    <Using Include="Meitou.Simulation.Movement" />
+    <Using Include="Meitou.Simulation.Player" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SanitationCrew.csproj" />
+    <AssemblyMetadata Include="MeitouGameDir" Value="$(GameDir)" />
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>

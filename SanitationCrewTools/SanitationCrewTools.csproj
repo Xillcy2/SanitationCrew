@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Not shipped. generate: writes out/SanitationCrew.mod from base-game records. data: loads the owner's whole load order with it through
+       Meitou's own loader. vendors: lists the shop templates that would stock each item. Built against the modern game (MeitouMods/_dual). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <MeitouGamePrivate>true</MeitouGamePrivate>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SanitationCrew.csproj" />
+    <AssemblyMetadata Include="MeitouGameDir" Value="$(GameDir)" />
+  </ItemGroup>
+  <Import Project="$(MeitouDualDir)Meitou.GameRefs.targets" />
+</Project>
